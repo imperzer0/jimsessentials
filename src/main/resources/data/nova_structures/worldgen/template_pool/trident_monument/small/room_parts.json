@@ -96,7 +96,7 @@
 			"weight": 4,
 			"element": {
 				"element_type": "minecraft:single_pool_element",
-				"location": "nova_structures:trident_trials_monument/small_monument/room_parts/small_monument_oof_wall4",
+				"location": "nova_structures:trident_trials_monument/small_monument/room_parts/small_monument_roof_wall4",
 				"projection": "rigid",
 				"processors": "minecraft:empty"
 			}
