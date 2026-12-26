@@ -8,7 +8,10 @@ import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import net.minecraft.world.level.Level;
+import net.neoforged.neoforge.event.EventHooks;
 
 @Mixin(WitherBoss.class)
 public abstract class WitherBossMixin
@@ -79,5 +82,20 @@ public abstract class WitherBossMixin
     {
         if (jimsessentials$isInWastelands() && !Boolean.TRUE.equals(jimsessentials$TARGETED_ATTACK.get()))
             ci.cancel();
+    }
+
+    @Redirect(
+            method = "customServerAiStep",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/neoforged/neoforge/event/EventHooks;canEntityGrief(Lnet/minecraft/world/level/Level;Lnet/minecraft/world/entity/Entity;)Z"
+            )
+    )
+    private boolean allowWastelandsBlockBreaking(Level level, Entity entity)
+    {
+        if (level.dimension().equals(DIM_Wastelands.Instance().LEVEL_KEY))
+            return true;
+
+        return EventHooks.canEntityGrief(level, entity);
     }
 }
